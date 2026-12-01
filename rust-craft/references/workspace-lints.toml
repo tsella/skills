@@ -1,0 +1,54 @@
+# Workspace lints baseline (`Cargo.toml` root)
+#
+# Tuned for multi-crate Rust workspaces (requires rust-version >= 1.81 for #[expect]).
+# Intentional omissions compared to strict library templates:
+#   - Omit `exhaustive_enums = "warn"` so internal workspace enums stay exhaustive.
+#   - Omit `max-fn-params-bools = 0` so clear single-bool setters do not trigger false positives.
+#   - Omit blanket `as_conversions = "warn"`; targeted truncation/sign/wrap lints catch lossy casts.
+#   - Omit `missing_docs = "warn"` at workspace root; enable per-crate on published SDKs.
+#
+# Paste `[workspace.lints.*]` into root Cargo.toml and set `[lints] workspace = true` in members.
+# Run in CI: `cargo clippy --workspace --all-targets --all-features -- -D warnings`
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Panic and error checks
+unwrap_used = "warn"
+panic_in_result_fn = "warn"
+missing_assert_message = "warn"
+
+# Expiring suppressions (Rust 1.81+)
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+# Soundness and async lock hazards
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+await_holding_lock = "warn"
+large_futures = "warn"
+
+# Ownership and allocation checks
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+rc_buffer = "warn"
+needless_pass_by_value = "warn"
+
+# Lossy numeric casts
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"
+
+# Leftover debug macros
+dbg_macro = "warn"
+todo = "warn"
+
+# Companion `clippy.toml` beside root Cargo.toml:
+# allow-unwrap-in-tests = true
+# allow-expect-in-tests = true
+# allow-print-in-tests = true
