@@ -6,11 +6,13 @@ description: >
   "see X", "you can use X", "what if we", "should we", or proposes a tool, crate,
   service, format, or design direction before the problem is settled. Inspect the
   trade-offs first, tell the user plainly when an idea does not make sense, and use
-  grill-me style questions to uncover their motivation and real problem before writing code.
+  grill-me (or the ama skill when grill-me is unavailable) to uncover their motivation
+  and real problem before writing code.
 ---
 
 | Version | Summary |
 | :--- | :--- |
+| `20261201.02` | Fall back to `tsella/skills/ama` whenever `grill-me` is not installed in the host. |
 | `20261201.01` | Initial skill for critical evaluation, non-axiomatic pushback, and motivation discovery. |
 
 # Pushback
@@ -34,11 +36,16 @@ If the proposal fails any check, do not build it yet. Say so upfront before spen
 
 ## Uncover the real problem
 
-Users often ask for a specific implementation when they are trying to solve an unstated pain point. When the motivation is unclear or the proposed solution has real downsides, switch into a `grill-me` interview (or suggest `/grill-me`) before touching code:
+Users often ask for a specific implementation when they are trying to solve an unstated pain point. When the motivation is unclear or the proposed solution has real downsides, stop before touching code and interview the user:
+
+- Use `grill-me` (or suggest `/grill-me`) if the host provides it.
+- If `grill-me` is not installed, load [`ama`](../ama/SKILL.md) (`tsella/skills@ama`) and follow its question budget and interactive question-tool rules.
+
+Keep the interview tight:
 
 1. Ask 1 to 3 direct questions on the decision frontier to learn what problem the user is trying to solve and which constraint matters most.
 2. Skip anything you can verify by reading the repository or prior conversation.
-3. Attach your recommended answer and its technical reason to every question so the user can confirm in one reply.
+3. Put your recommended option first and include its technical reason so the user can confirm in one reply.
 
 Use the host's structured question tool when the choices are distinct options. Otherwise ask in a short numbered list and stop for the answer.
 
